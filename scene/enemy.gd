@@ -141,6 +141,7 @@ func _physics_process(delta: float) -> void:
 			rotate_towards_player(delta)
 		State.RETREAT:
 			retreat()
+			rotate_towards_direction(delta)
 		State.PATROL:
 			patrol()
 			rotate_towards_direction(delta)
@@ -165,7 +166,16 @@ func move_to_player() -> void:
 	
 func _on_vision_cone_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
-		print("Saw body")
+		$AttackPivot/Vision.target_position = $AttackPivot/Vision.to_local(body.global_position)
+		$AttackPivot/Vision.force_raycast_update()
+		
+		if $AttackPivot/Vision.is_colliding():
+			var target = $AttackPivot/Vision.get_collider()
+			if target == body:
+				print("player spotted")
+				current_state = State.APPROACH				
+			else:
+				print("wall")
 
 func rotate_towards_player(delta: float) -> void:
 	var target_angle = global_position.angle_to_point(player.global_position)
