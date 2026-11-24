@@ -94,16 +94,19 @@ func attack() -> void:
 # TODO: Eventually discard attack_count in attack() and have a check in enemy take_damage() to determine when to enter retreat
 func retreat() -> void:
 	if not retreat_started:
-		# For an hypothetical coordinate of our player (100, 100) and enemy (200, 100). We get (200 - 100, 100-100) to get 100 on x. That is a vector direction
-		# Normalizing gives us a unit vector (i.e. the length, Vector2(1,0). Now we have a direction
-		var run_direction = (global_position - player.global_position).normalized()
-		# With that direction we can choose the distance and let the nav agent handle the obstacles.
-		nav_agent.target_position = global_position + run_direction * 150
+			# For an hypothetical coordinate of our player (100, 100) and enemy (200, 100). We get (200 - 100, 100-100) to get 100 on x. That is a vector direction
+			# Normalizing gives us a unit vector (i.e. the length, Vector2(1,0). Now we have a direction
+		#var run_direction = (global_position - player.global_position).normalized()
+			# With that direction we can choose the distance and let the nav agent handle the obstacles.
+		#nav_agent.target_position = global_position + run_direction * 150
+		find_closest_patrol_point()
 		retreat_started = true
 	
 	if nav_agent.is_navigation_finished():
 		velocity = Vector2.ZERO
 		move_and_slide()
+		retreat_started = false
+		current_state = State.PATROL
 		return
 	
 	var next_position = nav_agent.get_next_path_position()
@@ -200,7 +203,7 @@ func find_closest_patrol_point() -> void:
 	for i in range(patrol_points.size()):
 		var distance = global_position.distance_to(patrol_points[i].global_position)
 		if distance < closest_distance:
-			closest_distance = closest_distance
+			closest_distance = distance
 			current_patrol_index = i
 			
 	nav_agent.target_position = patrol_points[current_patrol_index].global_position
