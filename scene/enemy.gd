@@ -81,14 +81,14 @@ func attack() -> void:
 				body.take_damage(10)
 				print("Enemy succesfully attacked player")
 				
-		attack_count = attack_count + 1
+		#attack_count = attack_count + 1
 		$AttackTimer.start()
 		attack_started = false
 		$AttackPivot/AttackArea/Polygon2D.hide()
 		
-		if attack_count >= 2:
-			print("Entering retreat")
-			current_state = State.RETREAT
+		#if attack_count >= 2:
+			#print("Entering retreat")
+			#current_state = State.RETREAT
 
 # TODO: The enemy should essentially be relentless until damaged sufficiently, then enter retreat to heal and enter patrol/come back to last known position
 # TODO: Eventually discard attack_count in attack() and have a check in enemy take_damage() to determine when to enter retreat
@@ -152,6 +152,8 @@ func _physics_process(delta: float) -> void:
 func take_damage(amount: int) -> void:
 	health = health - amount
 	$HealthBar.value = health
+	if health <= 20:
+		current_state = State.RETREAT
 	if health <= 0:
 		die()
 		

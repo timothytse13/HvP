@@ -8,7 +8,7 @@ const SPEED = 300.0
 
 var facing_direction: Vector2 = Vector2.DOWN
 
-var max_health: int = 200
+var max_health: int = 100
 var health: int = max_health
 
 
@@ -37,6 +37,7 @@ func _input(event: InputEvent) -> void:
 func take_damage(amount: int) -> void:
 	health = health - amount
 	$PlayerHealthBar.value = health
+	print("Player health: ", health)
 	if health <= 0:
 		die()
 		
