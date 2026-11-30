@@ -45,7 +45,7 @@ func approach() -> void:
 	#print("Distance: ", distance)
 	if distance <= 30: # Distance between player and enemy before stopping
 		print("Entering attack")
-		current_state = State.ATTACK
+		change_state(State.ATTACK)
 		return
 	move_to_player()
 
@@ -106,7 +106,7 @@ func retreat() -> void:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		retreat_started = false
-		current_state = State.PATROL
+		change_state(State.PATROL)
 		return
 	
 	var next_position = nav_agent.get_next_path_position()
@@ -153,7 +153,7 @@ func take_damage(amount: int) -> void:
 	health = health - amount
 	$HealthBar.value = health
 	if health <= 20:
-		current_state = State.RETREAT
+		change_state(State.RETREAT)
 	if health <= 0:
 		die()
 		
@@ -178,7 +178,7 @@ func _on_vision_cone_body_entered(body: Node2D) -> void:
 			var target = $AttackPivot/Vision.get_collider()
 			if target == body:
 				print("player spotted")
-				current_state = State.APPROACH				
+				change_state(State.APPROACH)		
 			else:
 				print("wall")
 
@@ -197,7 +197,10 @@ func rotate_towards_direction(delta: float) -> void:
 		target_angle,
 		5.0 * delta
 	)
-	
+
+func change_state(new_state: State) -> void:
+	current_state = new_state
+
 # Finds the closest patrol point, then starts in an loop. So if the closest is Point 3, then the patrol will be 3 -> 1 -> 2 -> 3 -> 1 ->2 ...
 func find_closest_patrol_point() -> void:
 	var closest_distance = INF
