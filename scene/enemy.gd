@@ -8,7 +8,8 @@ enum State {
 	APPROACH,
 	ATTACK,
 	RETREAT,
-	PATROL
+	PATROL,
+	SEARCH
 }
 
 
@@ -31,7 +32,7 @@ var current_state = State.PATROL
 var patrol_points: Array[Node2D] = []
 var current_patrol_index: int = 0 # Position
 var patrol_initialized: bool = false
-
+var last_seen_position: Vector2
 
 func _ready() -> void:
 	player = get_parent().get_node("Player")
@@ -42,7 +43,6 @@ func _ready() -> void:
 
 func approach() -> void:
 	var distance = global_position.distance_to(player.global_position)
-	#print("Distance: ", distance)
 	if distance <= 30: # Distance between player and enemy before stopping
 		print("Entering attack")
 		change_state(State.ATTACK)
@@ -51,10 +51,8 @@ func approach() -> void:
 
 func attack() -> void:
 	var distance = global_position.distance_to(player.global_position)
-	#print("Attack distance: ", distance)
 	
 	if distance > 24:
-		#print("Closing distance in attack state")
 		attack_started = false
 		$WindupTimer.stop()
 		$AttackPivot/AttackArea/Polygon2D.hide()
@@ -80,15 +78,10 @@ func attack() -> void:
 			if body.is_in_group("Player"):
 				body.take_damage(10)
 				print("Enemy succesfully attacked player")
-				
-		#attack_count = attack_count + 1
+
 		$AttackTimer.start()
 		attack_started = false
 		$AttackPivot/AttackArea/Polygon2D.hide()
-		
-		#if attack_count >= 2:
-			#print("Entering retreat")
-			#current_state = State.RETREAT
 
 # TODO: The enemy should essentially be relentless until damaged sufficiently, then enter retreat to heal and enter patrol/come back to last known position
 # TODO: Eventually discard attack_count in attack() and have a check in enemy take_damage() to determine when to enter retreat
@@ -131,6 +124,14 @@ func patrol() -> void:
 	velocity = direction * SPEED
 	move_and_slide()
 	
+func search() -> void:
+	# check distance between origin and target's last seen pos
+	# if distance is greater than [insert value], then nav agent target pos = last seen pos
+	# set direction to the nav agent target next pos and move over there
+	# do stuff (like patrol the area for a bit or something)
+	# if time ends, then enter state patrol()
+	pass	
+
 func _physics_process(delta: float) -> void:
 	if not player:
 		return
@@ -178,6 +179,7 @@ func _on_vision_cone_body_entered(body: Node2D) -> void:
 			var target = $AttackPivot/Vision.get_collider()
 			if target == body:
 				print("player spotted")
+				last_seen_position = target.global_position
 				change_state(State.APPROACH)		
 			else:
 				print("wall")
