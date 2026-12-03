@@ -125,12 +125,18 @@ func patrol() -> void:
 	move_and_slide()
 	
 func search() -> void:
-	# check distance between origin and target's last seen pos
-	# if distance is greater than [insert value], then nav agent target pos = last seen pos
-	# set direction to the nav agent target next pos and move over there
-	# do stuff (like patrol the area for a bit or something)
-	# if time ends, then enter state patrol()
-	pass	
+
+	var distance = global_position.distance_to(last_seen_position)
+	if distance > 10:
+		nav_agent.target_position = last_seen_position
+		var next_pos = nav_agent.get_next_path_position()
+		var direction = global_position.direction_to(next_pos)
+		velocity = direction * SPEED
+		move_and_slide()
+	else:
+		print("Lost sight")
+		velocity = Vector2.ZERO
+		move_and_slide()
 
 func _physics_process(delta: float) -> void:
 	if not player:
@@ -149,7 +155,10 @@ func _physics_process(delta: float) -> void:
 		State.PATROL:
 			patrol()
 			rotate_towards_direction(delta)
-
+		State.SEARCH:
+			search()
+			rotate_towards_direction(delta)
+			
 func take_damage(amount: int) -> void:
 	health = health - amount
 	$HealthBar.value = health
@@ -183,6 +192,14 @@ func _on_vision_cone_body_entered(body: Node2D) -> void:
 				change_state(State.APPROACH)		
 			else:
 				print("wall")
+				
+func _on_vision_cone_body_exited(body: Node2D) -> void:
+	if body.is_in_group("Player"):
+		$AttackPivot/Vision.target_position = $AttackPivot/Vision.to_local(body.global_position)
+		$AttackPivot/Vision.force_raycast_update()
+		change_state(State.SEARCH)
+
+
 
 func rotate_towards_player(delta: float) -> void:
 	var target_angle = global_position.angle_to_point(player.global_position)
@@ -202,6 +219,11 @@ func rotate_towards_direction(delta: float) -> void:
 
 func change_state(new_state: State) -> void:
 	current_state = new_state
+	
+	match current_state:
+		State.SEARCH:
+			print("entered search")
+			$SearchTimer.start()
 
 # Finds the closest patrol point, then starts in an loop. So if the closest is Point 3, then the patrol will be 3 -> 1 -> 2 -> 3 -> 1 ->2 ...
 func find_closest_patrol_point() -> void:
@@ -215,3 +237,9 @@ func find_closest_patrol_point() -> void:
 			
 	nav_agent.target_position = patrol_points[current_patrol_index].global_position
 	patrol_initialized = true
+
+func _on_search_timer_timeout() -> void:
+	change_state(State.PATROL)
+	find_closest_patrol_point()
+
+	
