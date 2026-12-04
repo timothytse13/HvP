@@ -90,6 +90,11 @@ collision_mask = 5
 wait_time = 5.0
 one_shot = true
 
+[node name="LostSightTimer" type="Timer" parent="." unique_id=1576028988]
+wait_time = 3.0
+one_shot = true
+
 [connection signal="body_entered" from="AttackPivot/VisionCone" to="." method="_on_vision_cone_body_entered"]
 [connection signal="body_exited" from="AttackPivot/VisionCone" to="." method="_on_vision_cone_body_exited"]
 [connection signal="timeout" from="SearchTimer" to="." method="_on_search_timer_timeout"]
+[connection signal="timeout" from="LostSightTimer" to="." method="_on_lost_sight_timer_timeout"]

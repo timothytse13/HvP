@@ -188,6 +188,7 @@ func _on_vision_cone_body_entered(body: Node2D) -> void:
 			var target = $AttackPivot/Vision.get_collider()
 			if target == body:
 				print("player spotted")
+				$LostSightTimer.stop()
 				last_seen_position = target.global_position
 				change_state(State.APPROACH)		
 			else:
@@ -195,9 +196,7 @@ func _on_vision_cone_body_entered(body: Node2D) -> void:
 				
 func _on_vision_cone_body_exited(body: Node2D) -> void:
 	if body.is_in_group("Player"):
-		$AttackPivot/Vision.target_position = $AttackPivot/Vision.to_local(body.global_position)
-		$AttackPivot/Vision.force_raycast_update()
-		change_state(State.SEARCH)
+		$LostSightTimer.start(3)
 
 
 
@@ -217,13 +216,19 @@ func rotate_towards_direction(delta: float) -> void:
 		5.0 * delta
 	)
 
+# Mostly for timer management
 func change_state(new_state: State) -> void:
 	current_state = new_state
 	
 	match current_state:
 		State.SEARCH:
 			print("entered search")
-			$SearchTimer.start()
+			$SearchTimer.start(5)
+		State.APPROACH:
+			$SearchTimer.stop()
+		State.PATROL:
+			$SearchTimer.stop()
+			find_closest_patrol_point()
 
 # Finds the closest patrol point, then starts in an loop. So if the closest is Point 3, then the patrol will be 3 -> 1 -> 2 -> 3 -> 1 ->2 ...
 func find_closest_patrol_point() -> void:
@@ -240,6 +245,6 @@ func find_closest_patrol_point() -> void:
 
 func _on_search_timer_timeout() -> void:
 	change_state(State.PATROL)
-	find_closest_patrol_point()
 
-	
+func _on_lost_sight_timer_timeout() -> void:
+	change_state(State.SEARCH)
