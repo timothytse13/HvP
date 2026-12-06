@@ -1,5 +1,3 @@
-#TODO: Implement raycast2D for obstruction for vision check
-#TODO: Make the enemy have smarter vision sense
 extends CharacterBody2D
 
 signal died
@@ -33,6 +31,9 @@ var patrol_points: Array[Node2D] = []
 var current_patrol_index: int = 0 # Position
 var patrol_initialized: bool = false
 var last_seen_position: Vector2
+
+var search_angle: float
+var search_rotation_timer: float = 0.0
 
 func _ready() -> void:
 	player = get_parent().get_node("Player")
@@ -123,25 +124,15 @@ func patrol() -> void:
 	var direction = global_position.direction_to(next_position)
 	velocity = direction * SPEED
 	move_and_slide()
-	
-func search() -> void:
 
-	var distance = global_position.distance_to(last_seen_position)
-	if distance > 10:
-		nav_agent.target_position = last_seen_position
-		var next_pos = nav_agent.get_next_path_position()
-		var direction = global_position.direction_to(next_pos)
-		velocity = direction * SPEED
-		move_and_slide()
-	else:
-		print("Lost sight")
-		velocity = Vector2.ZERO
-		move_and_slide()
+func search() -> void:
+	velocity = Vector2.ZERO
+	move_and_slide()
 
 func _physics_process(delta: float) -> void:
 	if not player:
 		return
-	
+
 	match current_state:
 		State.APPROACH:
 			approach()
@@ -157,8 +148,8 @@ func _physics_process(delta: float) -> void:
 			rotate_towards_direction(delta)
 		State.SEARCH:
 			search()
-			rotate_towards_direction(delta)
-			
+			rotate_search(delta)
+
 func take_damage(amount: int) -> void:
 	health = health - amount
 	$HealthBar.value = health
@@ -166,7 +157,7 @@ func take_damage(amount: int) -> void:
 		change_state(State.RETREAT)
 	if health <= 0:
 		die()
-		
+
 func die() -> void:
 	died.emit()
 	queue_free()
@@ -215,6 +206,17 @@ func rotate_towards_direction(delta: float) -> void:
 		target_angle,
 		5.0 * delta
 	)
+
+func rotate_search(delta: float) -> void:
+	search_rotation_timer -= delta
+	if search_rotation_timer <= 0:
+		search_angle = randf_range(-PI, PI)
+		search_rotation_timer = 1.5
+	$AttackPivot.rotation = lerp_angle(
+	$AttackPivot.rotation,
+	search_angle,
+	5.0 * delta
+)	
 
 # Mostly for timer management
 func change_state(new_state: State) -> void:
