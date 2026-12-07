@@ -94,7 +94,12 @@ one_shot = true
 wait_time = 3.0
 one_shot = true
 
+[node name="SearchPauseTimer" type="Timer" parent="." unique_id=679548964]
+wait_time = 2.0
+one_shot = true
+
 [connection signal="body_entered" from="AttackPivot/VisionCone" to="." method="_on_vision_cone_body_entered"]
 [connection signal="body_exited" from="AttackPivot/VisionCone" to="." method="_on_vision_cone_body_exited"]
 [connection signal="timeout" from="SearchTimer" to="." method="_on_search_timer_timeout"]
 [connection signal="timeout" from="LostSightTimer" to="." method="_on_lost_sight_timer_timeout"]
+[connection signal="timeout" from="SearchPauseTimer" to="." method="_on_search_pause_timer_timeout"]

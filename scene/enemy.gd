@@ -34,6 +34,9 @@ var last_seen_position: Vector2
 
 var search_angle: float
 var search_rotation_timer: float = 0.0
+var search_center: Vector2
+var search_radius = 100
+var search_paused = false
 
 func _ready() -> void:
 	player = get_parent().get_node("Player")
@@ -126,8 +129,22 @@ func patrol() -> void:
 	move_and_slide()
 
 func search() -> void:
-	velocity = Vector2.ZERO
+	if search_paused:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
+	if nav_agent.is_navigation_finished():
+		velocity = Vector2.ZERO
+		move_and_slide()
+		search_paused = true
+		$SearchPauseTimer.start(2)
+		return
+	var next_pos = nav_agent.get_next_path_position()
+	var direction = global_position.direction_to(next_pos)
+	velocity = direction * SPEED
 	move_and_slide()
+		
+
 
 func _physics_process(delta: float) -> void:
 	if not player:
@@ -225,6 +242,9 @@ func change_state(new_state: State) -> void:
 	match current_state:
 		State.SEARCH:
 			print("entered search")
+			search_center = global_position
+			search_paused = true
+			$SearchPauseTimer.start(2)
 			$SearchTimer.start(5)
 		State.APPROACH:
 			$SearchTimer.stop()
@@ -250,3 +270,8 @@ func _on_search_timer_timeout() -> void:
 
 func _on_lost_sight_timer_timeout() -> void:
 	change_state(State.SEARCH)
+
+func _on_search_pause_timer_timeout() -> void:
+	var random_offset = Vector2(randf_range(-search_radius, search_radius), randf_range(-search_radius, search_radius))
+	nav_agent.target_position = search_center + random_offset
+	search_paused = false
