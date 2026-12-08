@@ -15,6 +15,20 @@ const SPEED = 150.0
 
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
 
+@onready var attack_pivot: Node2D = $AttackPivot
+@onready var vision_cone: Area2D = $AttackPivot/VisionCone
+@onready var vision_cone_hitbox: CollisionPolygon2D = $AttackPivot/VisionCone/CollisionPolygon2D
+@onready var attack_area: Area2D = $AttackPivot/AttackArea
+@onready var attack_area_hitbox: CollisionShape2D = $AttackPivot/AttackArea/CollisionShape2D
+@onready var atack_area_shape: Polygon2D = $AttackPivot/AttackArea/Polygon2D
+@onready var attack_vision: RayCast2D = $AttackPivot/Vision
+@onready var attack_timer: Timer = $AttackTimer
+@onready var windup_timer: Timer = $WindupTimer
+@onready var search_timer: Timer = $SearchTimer
+@onready var lost_sight_timer: Timer = $LostSightTimer
+@onready var search_pause_timer: Timer = $SearchPauseTimer
+
+
 var player: CharacterBody2D
 var enemy_scene: PackedScene = preload("res://scene/enemy.tscn")
 var facing_direction: Vector2 = Vector2.DOWN
@@ -58,8 +72,8 @@ func attack() -> void:
 	
 	if distance > 24:
 		attack_started = false
-		$WindupTimer.stop()
-		$AttackPivot/AttackArea/Polygon2D.hide()
+		windup_timer.stop()
+		atack_area_shape.hide()
 		move_to_player()
 		return
 	
@@ -68,24 +82,24 @@ func attack() -> void:
 	
 	if not attack_started:
 		
-		$WindupTimer.start()
-		$AttackPivot/AttackArea/Polygon2D.show()
+		windup_timer.start()
+		atack_area_shape.show()
 		attack_started = true
 		return
 		
-	if $AttackTimer.is_stopped() and $WindupTimer.is_stopped():
+	if attack_timer.is_stopped() and windup_timer.is_stopped():
 		
 		print("attack timer stopped")
 		print("Bodies detected: ", $AttackPivot/AttackArea.get_overlapping_bodies().size())
 		
-		for body in $AttackPivot/AttackArea.get_overlapping_bodies():
+		for body in attack_area.get_overlapping_bodies():
 			if body.is_in_group("Player"):
 				body.take_damage(10)
 				print("Enemy succesfully attacked player")
 
-		$AttackTimer.start()
+		attack_timer.start()
 		attack_started = false
-		$AttackPivot/AttackArea/Polygon2D.hide()
+		atack_area_shape.hide()
 
 # TODO: The enemy should essentially be relentless until damaged sufficiently, then enter retreat to heal and enter patrol/come back to last known position
 # TODO: Eventually discard attack_count in attack() and have a check in enemy take_damage() to determine when to enter retreat
@@ -137,7 +151,7 @@ func search() -> void:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		search_paused = true
-		$SearchPauseTimer.start(2)
+		search_pause_timer.start(2)
 		return
 	var next_pos = nav_agent.get_next_path_position()
 	var direction = global_position.direction_to(next_pos)
@@ -189,14 +203,14 @@ func move_to_player() -> void:
 	
 func _on_vision_cone_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
-		$AttackPivot/Vision.target_position = $AttackPivot/Vision.to_local(body.global_position)
-		$AttackPivot/Vision.force_raycast_update()
+		attack_vision.target_position = attack_vision.to_local(body.global_position)
+		attack_vision.force_raycast_update()
 		
-		if $AttackPivot/Vision.is_colliding():
-			var target = $AttackPivot/Vision.get_collider()
+		if attack_vision.is_colliding():
+			var target = attack_vision.get_collider()
 			if target == body:
 				print("player spotted")
-				$LostSightTimer.stop()
+				lost_sight_timer.stop()
 				last_seen_position = target.global_position
 				change_state(State.APPROACH)		
 			else:
@@ -204,22 +218,22 @@ func _on_vision_cone_body_entered(body: Node2D) -> void:
 				
 func _on_vision_cone_body_exited(body: Node2D) -> void:
 	if body.is_in_group("Player"):
-		$LostSightTimer.start(3)
+		lost_sight_timer.start(3)
 
 
 
 func rotate_towards_player(delta: float) -> void:
 	var target_angle = global_position.angle_to_point(player.global_position)
-	$AttackPivot.rotation = lerp_angle(
-		$AttackPivot.rotation,
+	attack_pivot.rotation = lerp_angle(
+		attack_pivot.rotation,
 		target_angle,
 		5.0 * delta
 	)
 
 func rotate_towards_direction(delta: float) -> void:
 	var target_angle = velocity.angle()
-	$AttackPivot.rotation = lerp_angle(
-		$AttackPivot.rotation,
+	attack_pivot.rotation = lerp_angle(
+		attack_pivot.rotation,
 		target_angle,
 		5.0 * delta
 	)
@@ -229,8 +243,8 @@ func rotate_search(delta: float) -> void:
 	if search_rotation_timer <= 0:
 		search_angle = randf_range(-PI, PI)
 		search_rotation_timer = 1.5
-	$AttackPivot.rotation = lerp_angle(
-	$AttackPivot.rotation,
+	attack_pivot.rotation = lerp_angle(
+	attack_pivot.rotation,
 	search_angle,
 	5.0 * delta
 )	
@@ -244,12 +258,12 @@ func change_state(new_state: State) -> void:
 			print("entered search")
 			search_center = global_position
 			search_paused = true
-			$SearchPauseTimer.start(2)
-			$SearchTimer.start(5)
+			search_pause_timer.start(2)
+			search_timer.start(5)
 		State.APPROACH:
-			$SearchTimer.stop()
+			search_timer.stop()
 		State.PATROL:
-			$SearchTimer.stop()
+			search_timer.stop()
 			find_closest_patrol_point()
 
 # Finds the closest patrol point, then starts in an loop. So if the closest is Point 3, then the patrol will be 3 -> 1 -> 2 -> 3 -> 1 ->2 ...
