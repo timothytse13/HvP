@@ -100,16 +100,9 @@ func attack() -> void:
 		attack_timer.start()
 		attack_started = false
 		atack_area_shape.hide()
-
-# TODO: The enemy should essentially be relentless until damaged sufficiently, then enter retreat to heal and enter patrol/come back to last known position
-# TODO: Eventually discard attack_count in attack() and have a check in enemy take_damage() to determine when to enter retreat
+		
 func retreat() -> void:
 	if not retreat_started:
-			# For an hypothetical coordinate of our player (100, 100) and enemy (200, 100). We get (200 - 100, 100-100) to get 100 on x. That is a vector direction
-			# Normalizing gives us a unit vector (i.e. the length, Vector2(1,0). Now we have a direction
-		#var run_direction = (global_position - player.global_position).normalized()
-			# With that direction we can choose the distance and let the nav agent handle the obstacles.
-		#nav_agent.target_position = global_position + run_direction * 150
 		find_closest_patrol_point()
 		retreat_started = true
 	
@@ -120,10 +113,7 @@ func retreat() -> void:
 		change_state(State.PATROL)
 		return
 	
-	var next_position = nav_agent.get_next_path_position()
-	var direction = global_position.direction_to(next_position)
-	velocity = direction * SPEED
-	move_and_slide()
+	move_to_target()
 	return
 
 func patrol() -> void:
@@ -137,10 +127,7 @@ func patrol() -> void:
 		nav_agent.target_position = patrol_points[current_patrol_index].global_position
 		return # Return immediately so as to not process more tha one patrol point
 		
-	var next_position = nav_agent.get_next_path_position()
-	var direction = global_position.direction_to(next_position)
-	velocity = direction * SPEED
-	move_and_slide()
+	move_to_target()
 
 func search() -> void:
 	if search_paused:
@@ -158,8 +145,6 @@ func search() -> void:
 	velocity = direction * SPEED
 	move_and_slide()
 		
-
-
 func _physics_process(delta: float) -> void:
 	if not player:
 		return
@@ -196,8 +181,11 @@ func die() -> void:
 # Use this for all movement related code related to finding the player
 func move_to_player() -> void:
 	nav_agent.target_position = player.global_position
-	var next_position = nav_agent.get_next_path_position()
-	var direction = global_position.direction_to(next_position)
+	move_to_target()
+	
+func move_to_target() -> void:
+	var next_pos = nav_agent.get_next_path_position()
+	var direction = global_position.direction_to(next_pos)
 	velocity = direction * SPEED
 	move_and_slide()
 	
@@ -219,8 +207,6 @@ func _on_vision_cone_body_entered(body: Node2D) -> void:
 func _on_vision_cone_body_exited(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		lost_sight_timer.start(3)
-
-
 
 func rotate_towards_player(delta: float) -> void:
 	var target_angle = global_position.angle_to_point(player.global_position)
