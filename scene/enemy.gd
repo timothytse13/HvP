@@ -235,22 +235,37 @@ func rotate_search(delta: float) -> void:
 	5.0 * delta
 )	
 
-# Mostly for timer management
 func change_state(new_state: State) -> void:
+	if current_state == new_state:
+		return
+	exit_state(current_state)
 	current_state = new_state
-	
-	match current_state:
+	enter_state(current_state)
+
+func enter_state(new_state: State) -> void:
+	match new_state:
 		State.SEARCH:
-			print("entered search")
 			search_center = global_position
 			search_paused = true
 			search_pause_timer.start(2)
-			search_timer.start(5)
+			search_timer.start(5)	
 		State.APPROACH:
 			search_timer.stop()
 		State.PATROL:
 			search_timer.stop()
 			find_closest_patrol_point()
+
+func exit_state(old_state: State) -> void:
+	match old_state:
+		State.SEARCH:
+			search_timer.stop()
+			search_pause_timer.stop()
+			search_paused = false
+		State.ATTACK:
+			windup_timer.stop()
+			attack_timer.stop()
+			attack_started = false
+
 
 # Finds the closest patrol point, then starts in an loop. So if the closest is Point 3, then the patrol will be 3 -> 1 -> 2 -> 3 -> 1 ->2 ...
 func find_closest_patrol_point() -> void:
