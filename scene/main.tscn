@@ -12,11 +12,11 @@ size = Vector2(20, 657.5)
 size = Vector2(1163.5, 20.5)
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_wp4xf"]
-vertices = PackedVector2Array(682.8281, 460.4297, 826.4219, 426.10156, 943.9531, 425.29688, 1025.4219, 425.10156, 1071.0938, 463.09375, 328.64063, 180.77344, 232.90625, 181, 240.07031, 180.45313, 320, 178.45313, 363.0703, 178.45313, 328.7422, 93.78906, 363.0703, 94, 320, 94, 323.27344, 618.9297, 1134, 633.02344, 11.96875, 634.96875, 241.79688, 619.3203, 233.03906, 94.03125, 167.74219, 618.78906, 72.03906, 619.03125, 197, 180.45313, 538, 296, 495, 296, 328.7422, 223.78906, 1134, 9.0390625, 1070.5313, 544.5625, 744.9531, 426.29688, 538, 370, 682.28125, 541.8906, 1024.4375, 36.828125, 67, 12.75, 942.96875, 37.03125, 743.96875, 38.03125, 71.90625, 576, 11.0234375, 12.953125, 24, 64, 495, 370, 321.40625, 230.67188, 239.9375, 231.0625, 167.64063, 575.77344, 825.4375, 37.828125, 24, 12.8984375, 67, 64, 233.03906, 224.03125, 328.64063, 50.773438, 240.07031, 96, 197, 96, 232.90625, 51)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(5, 6, 7, 8, 9), PackedInt32Array(10, 11, 12), PackedInt32Array(13, 14, 15, 16), PackedInt32Array(17, 10, 12), PackedInt32Array(18, 16, 15, 19), PackedInt32Array(20, 7, 6), PackedInt32Array(9, 21, 22, 23, 5), PackedInt32Array(4, 24, 14, 25), PackedInt32Array(26, 1, 0), PackedInt32Array(26, 0, 27, 21), PackedInt32Array(25, 14, 13, 28), PackedInt32Array(24, 4, 3, 29), PackedInt32Array(30, 24, 29, 31), PackedInt32Array(9, 11, 32, 26, 21), PackedInt32Array(33, 19, 15, 34, 35), PackedInt32Array(36, 28, 13, 37, 23), PackedInt32Array(38, 16, 18, 39), PackedInt32Array(2, 1, 40, 31), PackedInt32Array(30, 31, 40, 32), PackedInt32Array(34, 41, 35), PackedInt32Array(38, 39, 33, 35, 42, 43), PackedInt32Array(11, 10, 44, 32), PackedInt32Array(20, 6, 43), PackedInt32Array(8, 7, 45, 12), PackedInt32Array(17, 12, 45, 46), PackedInt32Array(30, 47, 17, 46, 42), PackedInt32Array(23, 22, 36), PackedInt32Array(30, 32, 44, 47), PackedInt32Array(42, 46, 20), PackedInt32Array(27, 0, 28, 36), PackedInt32Array(43, 23, 37, 38), PackedInt32Array(42, 20, 43)])
+vertices = PackedVector2Array(928.4219, 376.3125, 945, 372.25, 1033.3906, 372.25, 1045.1719, 464.78125, 943.96094, 465.03906, 868.64844, 429.65625, 235.92188, 227.07813, 237.8125, 621.4531, 227.79688, 494.77344, 227.79688, 296, 1044.1094, 44.53125, 1033.3906, 64, 222.99219, 266.84375, 222.99219, 159, 529.96094, 373.03906, 530.46094, 568, 498.65625, 523.15625, 498.65625, 423, 868.96094, 541.78906, 944.3594, 629.34375, 896.1328, 618.1172, 442, 568, 365, 523.15625, 342.02344, 133.50781, 342.02344, 42, 498.53125, 41.53125, 532.65625, 261.28125, 40.109375, 41.53125, 109, 42, 619.2031, 44.53125, 927.6172, 61.5625, 945, 64, 109, 296, 110, 266.84375, 737.75, 376.78906, 716.96094, 430.03906, 111.859375, 620.5781, 111.59375, 507.3672, 109, 494.77344, 15.78125, 507.60156, 15.6328125, 411.5, 93.46875, 411.3203, 93.03906, 238.75, 110, 159, 109, 133.50781, 896.03906, 629.4297, 618.46875, 616.2031, 717.2422, 542.1719, 617.8672, 372.8203, 736.96094, 62.039063, 619.7422, 261.0703, 442, 622.85156, 327.28125, 622.0625, 325.39063, 226.64844, 365, 423, 40.109375, 77.21094, 43.5, 102.86719, 28.070313, 102.89844, 28.070313, 77.21094, 43.828125, 238.85938, 498.53125, 15.25, 532.03125, 15.140625)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5), PackedInt32Array(6, 7, 8, 9), PackedInt32Array(10, 3, 2, 11), PackedInt32Array(6, 9, 12, 13), PackedInt32Array(14, 15, 16, 17), PackedInt32Array(18, 5, 4, 19, 20), PackedInt32Array(16, 15, 21, 22), PackedInt32Array(23, 24, 25, 26), PackedInt32Array(27, 25, 24, 28), PackedInt32Array(29, 10, 11, 30), PackedInt32Array(1, 0, 30, 31), PackedInt32Array(12, 9, 32, 33), PackedInt32Array(34, 0, 5, 35), PackedInt32Array(8, 7, 36, 37), PackedInt32Array(38, 8, 37, 39), PackedInt32Array(38, 39, 40, 41), PackedInt32Array(32, 38, 41, 42), PackedInt32Array(43, 33, 32, 42, 44), PackedInt32Array(19, 45, 20), PackedInt32Array(18, 20, 46, 47), PackedInt32Array(47, 46, 48, 35), PackedInt32Array(49, 34, 35, 48, 50), PackedInt32Array(21, 51, 52, 22), PackedInt32Array(22, 52, 53, 54), PackedInt32Array(55, 27, 28, 44, 56), PackedInt32Array(56, 57, 58, 55), PackedInt32Array(59, 56, 44, 42), PackedInt32Array(43, 44, 23, 13), PackedInt32Array(60, 61, 26, 25), PackedInt32Array(6, 13, 23, 53), PackedInt32Array(17, 54, 53, 23, 26, 14), PackedInt32Array(48, 14, 26, 50), PackedInt32Array(49, 50, 29), PackedInt32Array(30, 49, 29), PackedInt32Array(30, 11, 31)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-2, 0, -1, 648, 1147, 646, 1147, -4)])
 source_geometry_mode = 2
-agent_radius = 13.0
+agent_radius = 17.0
 
 [node name="Main" type="Node2D" unique_id=1013720349]
 script = ExtResource("1_brvut")
@@ -72,66 +72,152 @@ shape = SubResource("RectangleShape2D_h6au5")
 [node name="Environment" type="Node2D" parent="." unique_id=1692691972]
 
 [node name="Wall2" parent="Environment" unique_id=1373748153 instance=ExtResource("2_v0l8b")]
-position = Vector2(37, 0)
+position = Vector2(-7, -1.0000001)
+scale = Vector2(1.7711643, 1.212714)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Wall15" parent="Environment" unique_id=778923517 instance=ExtResource("2_v0l8b")]
+position = Vector2(22.999998, -1.0000001)
+scale = Vector2(26.97255, 0.46937835)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Wall21" parent="Environment" unique_id=1902341762 instance=ExtResource("2_v0l8b")]
+position = Vector2(603, 1.9999999)
+scale = Vector2(26.97255, 0.46937835)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Wall23" parent="Environment" unique_id=1980539704 instance=ExtResource("2_v0l8b")]
+position = Vector2(603, 1.9999999)
+scale = Vector2(26.97255, 0.46937835)
 collision_layer = 4
 collision_mask = 0
 
 [node name="Wall" parent="Environment" unique_id=1884591356 instance=ExtResource("2_v0l8b")]
-position = Vector2(508, 306)
+position = Vector2(459, 582)
+scale = Vector2(5.862637, 1.3784094)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Wall18" parent="Environment" unique_id=1896700570 instance=ExtResource("2_v0l8b")]
+position = Vector2(382.00003, 437)
+scale = Vector2(5.862637, 1.3784094)
 collision_layer = 4
 collision_mask = 0
 
 [node name="Wall3" parent="Environment" unique_id=724156557 instance=ExtResource("2_v0l8b")]
-position = Vector2(210.00002, 106)
+position = Vector2(-5.9999847, 58)
 scale = Vector2(1.0043256, 1.2178233)
 collision_layer = 4
 collision_mask = 0
 
 [node name="Wall4" parent="Environment" unique_id=1448729545 instance=ExtResource("2_v0l8b")]
-position = Vector2(333.00003, 104)
-scale = Vector2(1.0043256, 1.2178233)
+position = Vector2(127.000046, 173)
+scale = Vector2(4.646598, 1.5381825)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Wall13" parent="Environment" unique_id=514679671 instance=ExtResource("2_v0l8b")]
+position = Vector2(126.00001, 56.000008)
+scale = Vector2(11.707248, 1.1980368)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Wall12" parent="Environment" unique_id=1664009227 instance=ExtResource("2_v0l8b")]
+position = Vector2(126, 310)
+scale = Vector2(4.988023, 3.432685)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Wall14" parent="Environment" unique_id=174036583 instance=ExtResource("2_v0l8b")]
+position = Vector2(961.99994, 78)
+scale = Vector2(3.1995714, 5.713507)
 collision_layer = 4
 collision_mask = 0
 
 [node name="Wall5" parent="Environment" unique_id=1796463031 instance=ExtResource("2_v0l8b")]
-position = Vector2(245.99995, 208)
+position = Vector2(-7, 117.00001)
 rotation = -1.5733367
-scale = Vector2(1.0017567, 1.4523954)
+scale = Vector2(-8.063268, 0.6986973)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Wall22" parent="Environment" unique_id=1607413997 instance=ExtResource("2_v0l8b")]
+position = Vector2(-7, 117.00001)
+rotation = -1.5733367
+scale = Vector2(-8.063268, 0.6986973)
 collision_layer = 4
 collision_mask = 0
 
 [node name="Wall11" parent="Environment" unique_id=1109082993 instance=ExtResource("2_v0l8b")]
-position = Vector2(85, 603)
+position = Vector2(-4.9999995, 647)
 rotation = -1.5733367
-scale = Vector2(1.0017567, 1.4523954)
+scale = Vector2(7.372883, 2.0822108)
 collision_layer = 4
 collision_mask = 0
 
 [node name="Wall6" parent="Environment" unique_id=1203009691 instance=ExtResource("2_v0l8b")]
-position = Vector2(246.00003, 78.00001)
+position = Vector2(-6.999999, 253.00002)
 rotation = -1.5733367
-scale = Vector2(1.0017567, 1.4523954)
+scale = Vector2(-8.151334, 1.7308325)
 collision_layer = 4
 collision_mask = 0
 
 [node name="Wall7" parent="Environment" unique_id=2091210057 instance=ExtResource("2_v0l8b")]
-position = Vector2(956.00006, 47)
+position = Vector2(754, 76)
 rotation = -1.5733367
-scale = Vector2(-21.30963, 1.155643)
+scale = Vector2(-16.51477, 3.2638037)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Wall24" parent="Environment" unique_id=1090863624 instance=ExtResource("2_v0l8b")]
+position = Vector2(1061, -2.0000002)
+rotation = -1.5733367
+scale = Vector2(-28.500332, 1.8259264)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Wall17" parent="Environment" unique_id=635835502 instance=ExtResource("2_v0l8b")]
+position = Vector2(961.00006, 479)
+rotation = -1.5733367
+scale = Vector2(-10.028461, 3.9130056)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Wall19" parent="Environment" unique_id=372690774 instance=ExtResource("2_v0l8b")]
+position = Vector2(734.00006, 444)
+rotation = -1.5733367
+scale = Vector2(-4.5956426, 2.4522088)
 collision_layer = 4
 collision_mask = 0
 
 [node name="Wall8" parent="Environment" unique_id=259186235 instance=ExtResource("2_v0l8b")]
-position = Vector2(757, 48)
+position = Vector2(549.00006, -0.99999976)
 rotation = -1.5733367
-scale = Vector2(-21.30963, 1.155643)
+scale = Vector2(-14.249776, 1.1060625)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Wall16" parent="Environment" unique_id=997552518 instance=ExtResource("2_v0l8b")]
+position = Vector2(547.00006, 387)
+rotation = -1.5733367
+scale = Vector2(-15.323341, 1.1231613)
 collision_layer = 4
 collision_mask = 0
 
 [node name="Wall9" parent="Environment" unique_id=1946279720 instance=ExtResource("2_v0l8b")]
-position = Vector2(1058, 472.99997)
+position = Vector2(463, 637)
 rotation = 0.0068517923
-scale = Vector2(-21.30963, 1.155643)
+scale = Vector2(-22.854374, 0.2996913)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Wall20" parent="Environment" unique_id=1878082958 instance=ExtResource("2_v0l8b")]
+position = Vector2(879, 632)
+rotation = 0.0068517923
+scale = Vector2(-16.645662, 0.3558235)
 collision_layer = 4
 collision_mask = 0
 
@@ -153,19 +239,16 @@ wait_time = 3.0
 autostart = true
 
 [node name="EnemySpawnPos" type="Node2D" parent="." unique_id=1731698693]
-position = Vector2(282, 132)
+position = Vector2(409, 169)
 
 [node name="Pos1" type="Marker2D" parent="EnemySpawnPos" unique_id=1538989454]
-position = Vector2(0, -2)
+position = Vector2(108, -138)
 
 [node name="Pos2" type="Marker2D" parent="EnemySpawnPos" unique_id=312858349]
-position = Vector2(603, 19)
+position = Vector2(514, 450)
 
 [node name="Pos3" type="Marker2D" parent="EnemySpawnPos" unique_id=1448337939 groups=["navigation_polygon_source_geometry_group"]]
-position = Vector2(-107, 254)
-
-[node name="Pos4" type="Marker2D" parent="EnemySpawnPos" unique_id=1890534312]
-position = Vector2(819, 454)
+position = Vector2(-351, 281)
 
 [node name="Pause" parent="." unique_id=1770138932 instance=ExtResource("4_brvut")]
 process_mode = 2
@@ -182,13 +265,22 @@ text = "DEBUG DAMAGE
 [node name="PatrolPoints" type="Node2D" parent="." unique_id=155952064]
 
 [node name="Marker2D" type="Marker2D" parent="PatrolPoints" unique_id=2014703175]
-position = Vector2(98, 131)
+position = Vector2(67, 84)
 
 [node name="Marker2D2" type="Marker2D" parent="PatrolPoints" unique_id=1119765691]
-position = Vector2(108, 330)
+position = Vector2(180, 559)
 
 [node name="Marker2D3" type="Marker2D" parent="PatrolPoints" unique_id=1666993563]
-position = Vector2(112, 548)
+position = Vector2(450, 131)
+
+[node name="Marker2D4" type="Marker2D" parent="PatrolPoints" unique_id=1040093467]
+position = Vector2(575, 313)
+
+[node name="Marker2D5" type="Marker2D" parent="PatrolPoints" unique_id=314961825]
+position = Vector2(888, 568)
+
+[node name="Marker2D6" type="Marker2D" parent="PatrolPoints" unique_id=942237545]
+position = Vector2(673, 113)
 
 [connection signal="died" from="Objects/Player" to="." method="_on_player_died"]
 [connection signal="timeout" from="Timer/EnemySpawn" to="." method="_on_enemy_spawn_timeout"]

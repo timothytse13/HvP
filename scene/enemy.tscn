@@ -21,6 +21,7 @@ bg_color = Color(1, 0.09803922, 0.21176471, 1)
 size = Vector2(22, 33)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=81298573 groups=["Enemy"]]
+scale = Vector2(0.7582097, 0.6772174)
 collision_layer = 2
 collision_mask = 5
 motion_mode = 1
@@ -31,11 +32,12 @@ position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_a4kta")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1155139613]
-position = Vector2(9.5, 11.000002)
-scale = Vector2(0.13125, 0.13333334)
+position = Vector2(9.35788, 10.939308)
+scale = Vector2(0.13160528, 0.13313103)
 texture = ExtResource("1_h08p8")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=277578888]
+path_desired_distance = 10.0
 
 [node name="Area2D" type="Area2D" parent="." unique_id=795348011]
 
